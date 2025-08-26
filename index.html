@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waiano Akarana - Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto;
+            gap: 30px;
+        }
+.banner {
+            height: 200px;
+            background: linear-gradient(135deg, #ff6b9d, #c44569, #9b59b6, #3742fa);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23ff6b9d;stop-opacity:0.8" /><stop offset="50%" style="stop-color:%23c44569;stop-opacity:0.6" /><stop offset="100%" style="stop-color:%239b59b6;stop-opacity:0.4" /></linearGradient></defs><path d="M20,20 Q50,5 80,20 T100,50 Q85,80 50,85 T0,50 Q15,20 20,20 Z" fill="url(%23grad)"/></svg>') center/cover;
+            opacity: 0.7;
+        }
+        /* Left sidebar */
+        .profile-sidebar {
+            flex: 0 0 280px;
+            /* background: white; */
+            border-radius: 20px;
+            padding: 20px;
+            /* box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .avatar {
+            transform: translateY(-5rem);
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .profile-details h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .profile-details .address {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .profile-details .description {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Stats flex */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .follow-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .follow-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Right content */
+        .profile-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .nav-tab {
+            padding: 10px 15px;
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .nav-tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .nav-tab:hover {
+            color: #667eea;
+        }
+
+        .filter-section {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .apply-filter {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .artwork-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .artwork-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .artwork-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+        }
+
+        .artwork-info {
+            padding: 15px;
+        }
+
+        .artwork-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .artwork-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .artwork-pricing {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .price-usd {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .artwork-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .creator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .creator-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+        }
+
+        .creator-name {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .likes {
+            font-size: 12px;
+            color: #666;
+        }
+
+        @media(max-width: 768px) {
+            .container {
+                flex-direction: column;
+                margin: 10px;
+            }
+
+            .profile-sidebar {
+                width: 100%;
+                position: relative;
+                top: 0;
+                margin-bottom: 20px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+                <div class="banner">.</div>
+
+    <div class="container">
+
+        <div class="profile-sidebar">
+
+            <div class="avatar">WA</div>
+            <div class="profile-details">
+                <h1>Waiano Akarana</h1>
+                <div class="address">📍 Parnell, Auckland</div>
+                <div class="description">A little bit of beautiful, Asian women passionately crafted where the
+                    post-structural details are the biggest.</div>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">94</div>
+                    <div class="stat-label">Followers</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">64</div>
+                    <div class="stat-label">Items</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">28</div>
+                    <div class="stat-label">Following</div>
+                </div>
+            </div>
+            <button class="follow-btn">👤 Follow</button>
+        </div>
+
+        <!-- Right content -->
+        <div class="profile-content">
+            <nav class="nav-tabs">
+                <a href="#" class="nav-tab active">On Sale</a>
+                <a href="#" class="nav-tab">Owned</a>
+                <a href="#" class="nav-tab">Created</a>
+                <a href="#" class="nav-tab">Collections</a>
+                <a href="#" class="nav-tab">Following</a>
+                <a href="#" class="nav-tab">Activity</a>
+            </nav>
+
+            <div class="filter-section">
+                <a href="#" class="apply-filter">🔍 Apply filter</a>
+            </div>
+
+            <div class="gallery">
+                <!-- Row 1 -->
+                <div class="artwork-card">
+                    <div class="artwork-image"></div>
+                    <div class="artwork-info">
+                        <h3 class="artwork-title">Battle for Digital</h3>
+                        <div class="artwork-meta"><span>Digital</span><span>Buy now</span></div>
+                        <div class="artwork-pricing"><span class="price">$2.99</span><span
+                                class="price-usd">$14.99</span></div>
+                        <div class="artwork-footer">
+                            <div class="creator">
+                                <div class="creator-avatar"></div><span>Waiano</span>
+                            </div>
+                            <div class="likes">❤️ 19</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="artwork-card">
+                    <div class="artwork-image" style="background: linear-gradient(135deg,#ff4d6d,#ff6b81);"></div>
+                    <div class="artwork-info">
+                        <h3 class="artwork-title">Red Passion Toy</h3>
+                        <div class="artwork-meta"><span>Sex Product</span><span>Buy now</span></div>
+                        <div class="artwork-pricing"><span class="price">$29.99</span><span
+                                class="price-usd">$49.99</span></div>
+                        <div class="artwork-footer">
+                            <div class="creator">
+                                <div class="creator-avatar"></div><span>Waiano</span>
+                            </div>
+                            <div class="likes">❤️ 120</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="artwork-card">
+                    <div class="artwork-image" style="background: linear-gradient(135deg,#ff9a76,#ff5e62);"></div>
+                    <div class="artwork-info">
+                        <h3 class="artwork-title">Silk Lingerie Set</h3>
+                        <div class="artwork-meta"><span>Sex Product</span><span>Buy now</span></div>
+                        <div class="artwork-pricing"><span class="price">$39.99</span><span
+                                class="price-usd">$69.99</span></div>
+                        <div class="artwork-footer">
+                            <div class="creator">
+                                <div class="creator-avatar"></div><span>Waiano</span>
+                            </div>
+                            <div class="likes">❤️ 85</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="artwork-card">
+                    <div class="artwork-image" style="background: linear-gradient(135deg,#6b5bff,#4a90e2);"></div>
+                    <div class="artwork-info">
+                        <h3 class="artwork-title">Velvet Pleasure Kit</h3>
+                        <div class="artwork-meta"><span>Sex Product</span><span>Buy now</span></div>
+                        <div class="artwork-pricing"><span class="price">$49.99</span><span
+                                class="price-usd">$79.99</span></div>
+                        <div class="artwork-footer">
+                            <div class="creator">
+                                <div class="creator-avatar"></div><span>Waiano</span>
+                            </div>
+                            <div class="likes">❤️ 90</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="artwork-card">
+                    <div class="artwork-image" style="background: linear-gradient(135deg,#ffcc33,#ff9966);"></div>
+                    <div class="artwork-info">
+                        <h3 class="artwork-title">Sensual Silk Robe</h3>
+                        <div class="artwork-meta"><span>Sex Product</span><span>Buy now</span></div>
+                        <div class="artwork-pricing"><span class="price">$59.99</span><span
+                                class="price-usd">$99.99</span></div>
+                        <div class="artwork-footer">
+                            <div class="creator">
+                                <div class="creator-avatar"></div><span>Waiano</span>
+                            </div>
+                            <div class="likes">❤️ 75</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="artwork-card">
+                    <div class="artwork-image" style="background: linear-gradient(135deg,#33cc99,#33ffcc);"></div>
+                    <div class="artwork-info">
+                        <h3 class="artwork-title">Romantic Lace Set</h3>
+                        <div class="artwork-meta"><span>Sex Product</span><span>Buy now</span></div>
+                        <div class="artwork-pricing"><span class="price">$69.99</span><span
+                                class="price-usd">$119.99</span></div>
+                        <div class="artwork-footer">
+                            <div class="creator">
+                                <div class="creator-avatar"></div><span>Waiano</span>
+                            </div>
+                            <div class="likes">❤️ 88</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
